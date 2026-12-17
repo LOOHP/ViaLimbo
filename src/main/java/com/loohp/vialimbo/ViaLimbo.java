@@ -130,16 +130,16 @@ public class ViaLimbo extends LimboPlugin implements Listener {
             cwdField.setAccessible(true);
             cwdField.set(null, getDataFolder());
 
-            ViaProxyConfig config = configLoader.load(ConfigProvider.memory("", s -> {})).getConfigInstance();
+            ViaProxyConfig config = configLoader.load(ConfigProvider.memory(new byte[0], bytes -> {})).getConfigInstance();
             Field configField = ViaProxy.class.getDeclaredField("CONFIG");
             configField.setAccessible(true);
             configField.set(null, config);
 
-            config.setBindAddress(new InetSocketAddress(ip, port));
-            config.setTargetAddress(new InetSocketAddress("127.0.0.1", limboPort));
-            config.setTargetVersion(ProtocolVersion.getClosest(minecraftVersion));
-            config.setPassthroughBungeecordPlayerInfo(bungeecord);
-            config.setAllowLegacyClientPassthrough(true);
+            config.getFrontend().setBindAddress(new InetSocketAddress(ip, port));
+            config.getBackend().setAddress(new InetSocketAddress("127.0.0.1", limboPort));
+            config.getBackend().setVersion(ProtocolVersion.getClosest(minecraftVersion));
+            config.getProxy().setPassthroughBungeeCordPlayerInfo(bungeecord);
+            config.getProxy().setAllowLegacyClientPassthrough(true);
 
             ViaProxy.EVENT_MANAGER.register(new ViaProxyListener());
 
